@@ -1,0 +1,10 @@
+'use strict';
+const assert = require('node:assert');
+const { emi, stampDutyEstimate, formatINR } = require('./index.js');
+assert.strictEqual(emi(120000, 0, 1), 10000);
+assert.ok(emi(5000000, 8.5, 20) > 43000 && emi(5000000, 8.5, 20) < 44000);
+assert.deepStrictEqual(stampDutyEstimate(8000000, 6, 1), { stampDuty: 480000, registration: 80000, total: 560000 });
+assert.strictEqual(formatINR(12345678), '1,23,45,678');
+assert.strictEqual(formatINR(1000), '1,000');
+assert.strictEqual(formatINR(500), '500');
+console.log('All tests passed');
